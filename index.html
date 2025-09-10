@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+  <meta charset="UTF-8" />
+  <title>Mama Willow Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        background: #fafafa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      .spacing-large-500 {
+        padding: 38px;
+      }
+      .container {
+  width: 1440px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 0 0 40px 0;
+  box-shadow: 0 0 10px #ddd;
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  transition: width 0.3s;
+      }
+      .main-container {
+  display: flex;
+      }
+      .main-left-space {
+  width: 130px;
+      }
+      .main {
+  width: 583px;
+  padding: 24px 38px 24px 38px;
+  border-right: 1px solid #eee;
+  background: #fff;
+      }
+      .sidebar {
+  width: 650px;
+  padding: 32px 32px 0 32px;
+  background: #f7f7f7;
+  min-width: 350px;
+      }
+      .logo-bar {
+  width: 1440px;
+  display: flex;
+  align-items: center;
+  padding: 24px 40px 0 40px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  box-sizing: border-box;
+      }
+      .logo-bar img {
+        height: 40px;
+        margin-right: 16px;
+      }
+      .logo-bar .badges {
+        display: flex;
+        gap: 12px;
+        margin-left: auto;
+      }
+      .badge {
+        background: #eafbe7;
+        color: #2e7d32;
+        border-radius: 16px;
+        padding: 4px 12px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+      }
+      .alert {
+        background: #ff4b4b1a;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        height: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+      .bg-black {
+        background-color: #000000;
+      }
+      .bg-yellow {
+        background-color: #ffd814;
+      }
+      .bg-red-yellow {
+        background-color: #ffc439;
+      }
+
+      .color-red {
+        color: red;
+      }
+
+      .color-gray {
+        color: #707070;
+      }
+
+      .font-bold {
+        font-weight: 700;
+      }
+
+      .font-14 {
+        font-size: 14px;
+      }
+
+      .font-12 {
+        font-size: 12px;
+      }
+
+      .d-flex {
+        display: flex;
+      }
+
+      .flex-column {
+        flex-direction: column;
+      }
+
+      .gap-8 {
+        gap: 8px;
+      }
+
+      .gap-12 {
+        gap: 12px;
+      }
+
+      .gap-16 {
+        gap: 16px;
+      }
+
+      .justify-center {
+        justify-content: center;
+      }
+
+      .align-center {
+        align-items: center;
+      }
+
+      .checkout-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .checkout-buttons {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .checkout-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .info-text {
+        font-size: 12px;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 13px 0 13px 0;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid #e1e1e1;
+      }
+
+      .or {
+        padding: 0 10px;
+        font-size: 14px;
+      }
+      .checkout-btn {
+        width: 185px;
+        height: 48px;
+        border-radius: 5px;
+        padding: 12px 0;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: box-shadow 0.2s;
+      }
+      .checkout-paypal-btn {
+        width: 100%;
+        height: 48px;
+        border-radius: 5px;
+
+        padding: 12px 0;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: box-shadow 0.2s;
+      }
+      .checkout-btn img {
+        height: 22px;
+      }
+      .checkout-btn:hover {
+        box-shadow: 0 2px 8px #eee;
+      }
+      /* .or {
+        text-align: center;
+        color: #888;
+        margin: 8px 0 16px 0;
+        font-size: 14px;
+      } */
+      .form-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .form-section h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+        color: #222;
+      }
+      .form-group {
+        position: relative; /* Positioning context for the label */
+      }
+
+      label {
+        position: absolute; /* Position label over input */
+        top: 16px; /* Adjust as needed */
+        left: 10px; /* Adjust as needed */
+        color: #999; /* Color of label when input is empty */
+        transition: 0.2s ease all; /* Smooth transition for label */
+      }
+
+      .form-group input:focus + label,
+      .form-group input:not(:placeholder-shown) + label {
+        top: -10px; /* Move label up */
+        left: 10px; /* Keep label aligned */
+        font-size: 12px; /* Smaller font size for label */
+        color: #d32f2f; /* Change color on focus */
+      }
+
+      .form-group input {
+        width: 100%; /* Full width input */
+        height: 22px;
+        padding: 12px 13px; /* Padding inside input */
+        border: 1px solid #d9d9d9; /* Border styling */
+        border-radius: 8px; /* Rounded corners */
+      }
+
+      .required {
+        color: red; /* Red color for required star */
+        margin-left: 5px; /* Space between label and star */
+      }
+      .form-group select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 15px;
+        background: #fff;
+        box-sizing: border-box;
+      }
+      .form-group input[type="checkbox"] {
+        width: auto;
+        margin-right: 6px;
+      }
+      .form-inline {
+        display: flex;
+        gap: 12px;
+      }
+      .form-inline .form-group {
+        flex: 1;
+        margin-bottom: 0;
+      }
+      .error {
+        color: #d32f2f;
+      }
+      .checkbox-label {
+        font-size: 14px;
+        color: #444;
+        margin-left: 4px;
+      }
+      .payment-methods {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+        background: #fafafa;
+        margin-bottom: 16px;
+      }
+      .payment-methods label {
+        font-weight: 500;
+        font-size: 15px;
+        margin-right: 16px;
+      }
+      .order-protect,
+      .order-gift {
+        border: 1.5px dashed #e0b800;
+        background: #fffbe6;
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .order-protect strong,
+      .order-gift strong {
+        color: #d32f2f;
+      }
+      .complete-btn {
+        width: 100%;
+        background: #e53935;
+        color: #fff;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        padding: 18px 0;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .complete-btn:hover {
+        background: #b71c1c;
+      }
+      .footer-links {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 13px;
+        color: #888;
+      }
+      .footer-links a {
+        color: #888;
+        text-decoration: underline;
+        margin: 0 8px;
+      }
+      /* Sidebar */
+      .order-summary {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 1px 4px #eee;
+      }
+      .order-summary h4 {
+        font-size: 17px;
+        margin-bottom: 12px;
+        color: #222;
+      }
+      .order-items {
+        margin-bottom: 12px;
+      }
+      .order-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      .order-item .item-img {
+        width: 38px;
+        height: 38px;
+        background: #eee;
+        border-radius: 6px;
+        margin-right: 10px;
+      }
+      .order-item .item-title {
+        flex: 1;
+        color: #222;
+      }
+      .order-item .item-qty {
+        color: #888;
+        margin: 0 8px;
+      }
+      .order-item .item-price {
+        font-weight: 600;
+        color: #222;
+      }
+      .order-total {
+        font-size: 18px;
+        font-weight: bold;
+        color: #222;
+        margin-top: 10px;
+        text-align: right;
+      }
+      .order-summary input[type="text"] {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+      .order-summary .apply-btn {
+        background: #e0b800;
+        color: #222;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 14px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-left: 8px;
+      }
+      .why-mama {
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px 18px;
+        margin-bottom: 18px;
+        font-size: 15px;
+        box-shadow: 0 1px 4px #eee;
+      }
+      .why-mama ul {
+        padding-left: 18px;
+        margin: 0 0 10px 0;
+      }
+      .why-mama li {
+        margin-bottom: 8px;
+      }
+      .trustpilot {
+        margin-bottom: 18px;
+        text-align: left;
+      }
+      .trustpilot img {
+        height: 22px;
+        margin-bottom: 4px;
+      }
+      .reviews {
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px 18px;
+        font-size: 14px;
+        box-shadow: 0 1px 4px #eee;
+      }
+      .review {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+      .review:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .review .reviewer {
+        font-weight: bold;
+        color: #388e3c;
+      }
+      .review .date {
+        color: #888;
+        font-size: 12px;
+        margin-left: 8px;
+      }
+      .review .review-text {
+        margin-top: 4px;
+        color: #444;
+      }
+      @media (max-width: 900px) {
+        .container {
+          flex-direction: column;
+          width: 100vw;
+          min-width: 0;
+          box-shadow: none;
+        }
+        .main-container {
+          flex-direction: column;
+        }
+        .main-left-space {
+          display: none;
+        }
+        .main {
+          width: 100vw;
+          max-width: 100vw;
+          border-right: none;
+          border-bottom: 1px solid #eee;
+          padding: 18px 8px 0 8px;
+        }
+        .sidebar {
+          width: 100vw;
+          min-width: 0;
+          padding: 18px 8px 0 8px;
+          background: #f7f7f7;
+        }
+        .logo-bar {
+          width: 100vw;
+          padding: 18px 8px 0 8px;
+        }
+        .checkout-buttons {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .checkout-btn, .checkout-paypal-btn {
+          width: 100%;
+          min-width: 0;
+        }
+        .order-summary, .why-mama, .reviews {
+          padding: 14px 6px;
+        }
+        .form-section {
+          gap: 10px;
+        }
+        .form-inline {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .footer-links {
+          font-size: 12px;
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container, .main, .sidebar, .logo-bar {
+          width: 100vw;
+          min-width: 0;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+        }
+        .main {
+          padding: 10px 2vw 0 2vw;
+        }
+        .sidebar {
+          padding: 10px 2vw 0 2vw;
+        }
+        .logo-bar {
+          padding: 10px 2vw 0 2vw;
+        }
+        .order-summary, .why-mama, .reviews {
+          padding: 10px 2vw;
+        }
+        .checkout-btn, .checkout-paypal-btn {
+          font-size: 15px;
+          height: 44px;
+        }
+        .form-section h3, .form-title, .font-14 {
+          font-size: 15px !important;
+        }
+      }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo-bar">
+      <img
+        src="https://i.imgur.com/0y0y0y0.png"
+        alt="Mama Willow Logo"
+        style="height: 40px"
+      />
+      <div class="badges">
+        <div class="badge">🚚 Spedizione sicura con tracciamento</div>
+        <div class="badge">✅ Reso gratuito per la tua tranquillità</div>
+        <div class="badge">💸 Ti rimborsiamo senza domande!</div>
+        <div class="badge">⭐ Soddisfatti o Rimborsati</div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="main-container">
+        <div class="main-left-space"></div>
+        <div class="main">
+          <div class="alert">
+            <span
+              >❗Scorte quasi esaurite! Carrello bloccato per
+              <b>10:00 min</b></span
+            >
+          </div>
+          <div class="checkout-container">
+            <div class="checkout-info">
+              <span class="info-text color-gray">checkout voice:</span>
+            </div>
+            <div class="checkout-buttons">
+              <button class="checkout-btn bg-black">
+                <img
+                  src="https://img.icons8.com/ios-filled/50/000000/apple-pay.png"
+                />Apple Pay
+              </button>
+              <button class="checkout-btn bg-black">
+                <img
+                  src="https://img.icons8.com/color/48/000000/google-pay-india.png"
+                />G Pay
+              </button>
+              <button class="checkout-btn bg-yellow">
+                <img
+                  src="https://img.icons8.com/color/48/000000/amazon.png"
+                />Amazon Pay
+              </button>
+              <button class="checkout-paypal-btn bg-red-yellow">
+                <img
+                  src="https://img.icons8.com/color/48/000000/paypal.png"
+                />PayPal
+              </button>
+            </div>
+            <div class="checkout-info">
+              <span class="color-red info-text font-bold"
+                >Risparmia subito il 5% - paga online!</span
+              >
+            </div>
+            <div class="divider">
+              <div class="info-text color-gray or">ora</div>
+            </div>
+          </div>
+
+          <form>
+            <div class="form-section">
+              <div class="form-title">
+                <span class="font-bold font-14"
+                  >PASSSO 1: INFORMAZIONI SUL CLIENTE</span
+                >
+              </div>
+              <div class="input-container d-flex flex-column gap-12">
+                <div class="form-group">
+                  <label class="font-14"
+                    >Numero di telefono<span class="required">*</span></label
+                  >
+                  <input type="text" placeholder=" " />
+                </div>
+                <div class="form-group">
+                  <label class="font-14 color-black"
+                    >E-mail<span class="required">*</span></label
+                  >
+                  <input type="email" class="border-red" />
+                </div>
+                <div class="d-flex align-center error font-14">
+                  Si prega di inserire un'e-mail valida.
+                </div>
+              </div>
+
+              <div class="d-flex flex-column">
+                <div class="d-flex form-group align-center">
+                  <input type="checkbox" checked />
+                  <span class="checkbox-label"
+                    >Ricevi notizie e offerte via e-mail</span
+                  >
+                </div>
+                <div class="d-flex align-center form-group">
+                  <input type="checkbox" checked />
+                  <span class="checkbox-label"
+                    >Iscriviti agli aggiornamenti di Whatsapp</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <span class="font-bold font-14">PASSO 2: INFORMAZIONI SULLA SPEDIZIONE</span>
+              <div class="form-inline">
+                <div class="form-group">
+                  <label>Nome<span class="required">*</span></label>
+                  <input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Cognome<span class="required">*</span></label>
+                  <input type="text" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Indirizzo<span class="required">*</span></label>
+                <input type="text"/>
+              </div>
+              <div class="form-inline">
+                <div class="form-group">
+                  <label>Paese/Regione<span class="required">*</span></label>
+                  <select>
+                    <option>Canada</option>
+                    <option>Italia</option>
+                    <option>Francia</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Provincia<span class="required">*</span></label>
+                  <select>
+                    <option>Abruzzo</option>
+                    <option>Lazio</option>
+                    <option>Lombardia</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-inline">
+                <div class="form-group">
+                  <label>Città*</label>
+                  <input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Codice postale*</label>
+                  <input type="text" placeholder="Codice postale" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Interno, scala, ecc. (facoltativo)</label>
+                <input
+                  type="text"
+                  placeholder="Interno, scala, ecc. (facoltativo)"
+                />
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>PASSSO 3: METODO DI PAGAMENTO</h3>
+              <div class="payment-methods">
+                <label
+                  ><input type="radio" name="pay" checked /> Carta di credito o
+                  di debito</label
+                >
+                <div class="form-inline">
+                  <div class="form-group">
+                    <input type="text" placeholder="Numero della carta" />
+                  </div>
+                  <div class="form-group">
+                    <input type="text" placeholder="Codice di sicurezza" />
+                  </div>
+                </div>
+                <div class="form-inline">
+                  <div class="form-group">
+                    <input type="text" placeholder="Data di scadenza (MM/AA)" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <input type="checkbox" checked />
+                  <span class="checkbox-label"
+                    >Usa l'indirizzo di spedizione come indirizzo di
+                    fatturazione</span
+                  >
+                </div>
+                <label
+                  ><input type="radio" name="pay" /> Pagamento alla
+                  consegna</label
+                >
+                <label
+                  ><input type="radio" name="pay" /> PayPal
+                  <img
+                    src="https://img.icons8.com/color/48/000000/paypal.png"
+                    style="height: 18px; vertical-align: middle"
+                /></label>
+              </div>
+            </div>
+            <div class="order-protect">
+              <span>🛡️</span>
+              <span
+                ><strong>Sì, proteggi il mio ordine per €3,99</strong><br />
+                Proteggi il tuo ordine! Se il tuo pacco viene perso, danneggiato
+                o rubato, ti invieremo un sostituto o rimborseremo - senza fare
+                domande.</span
+              >
+            </div>
+            <div class="order-gift">
+              <span>🎁</span>
+              <span
+                ><strong
+                  >Sì, aggiungi un regalo a sorpresa del valore di 29,99€ per
+                  9,99€</strong
+                ><br />
+                Scegli se puoi goderti tu stesso o regalare a qualcuno che ami.
+                Il tuo regalo sarà aggiunto al carrello e spedito insieme al tuo
+                ordine.</span
+              >
+            </div>
+            <button class="complete-btn">COMPLETA L'ACQUISTO</button>
+          </form>
+          <div class="footer-links">
+            <a href="#">Impressum</a> | <a href="#">Protezione dei dati</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="order-summary">
+          <h4>Riepilogo dell'Ordine</h4>
+          <div class="order-items">
+            <div class="order-item">
+              <div class="item-img"></div>
+              <div class="item-title">3x Bucato Pulito</div>
+              <div class="item-qty"></div>
+              <div class="item-price">39,00€</div>
+            </div>
+            <div class="order-item">
+              <div class="item-img"></div>
+              <div class="item-title">
+                1x Bucato Pulito
+                <span style="color: #43a047; font-weight: bold">GRATIS</span>
+              </div>
+              <div class="item-qty"></div>
+              <div class="item-price" style="color: #43a047">0,00€</div>
+            </div>
+            <div class="order-item">
+              <div class="item-img"></div>
+              <div class="item-title">eBook</div>
+              <div class="item-qty"></div>
+              <div class="item-price" style="color: #43a047">0,00€</div>
+            </div>
+            <div class="order-item">
+              <div class="item-img"></div>
+              <div class="item-title">Spedizione gratuita</div>
+              <div class="item-qty"></div>
+              <div class="item-price" style="color: #43a047">0,00€</div>
+            </div>
+          </div>
+          <input type="text" placeholder="Codice sconto" />
+          <button class="apply-btn">Applica</button>
+          <div class="order-total">Totale: 39,00€</div>
+        </div>
+        <div class="why-mama">
+          <ul>
+            <li>
+              Zero parabeni, fosfati, candeggina o rifiuti di plastica: formula
+              100% vegetale
+            </li>
+            <li>Garanzia di rimborso di 30 giorni</li>
+            <li>Spedizione CO2 Compensata in tutto il mondo</li>
+          </ul>
+        </div>
+        <div class="trustpilot">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Trustpilot_logo.png"
+            alt="Trustpilot"
+          />
+          4.8 su oltre 700 recensioni
+        </div>
+        <div class="reviews">
+          <div class="review">
+            <span class="reviewer">Ritchie M</span>
+            <span class="date">7 apr 2025</span>
+            <div class="review-text">
+              Ho iniziato ad usare Bucato Pulito MamaWillow... (testo
+              recensione)
+            </div>
+          </div>
+          <div class="review">
+            <span class="reviewer">Marc F</span>
+            <span class="date">31 lug 2025</span>
+            <div class="review-text">
+              Non sono un fan delle recensioni di solito... (testo recensione)
+            </div>
+          </div>
+          <div class="review">
+            <span class="reviewer">Rinaldi P</span>
+            <span class="date">23 ago 2025</span>
+            <div class="review-text">
+              All'inizio pensavo fosse solo... (testo recensione)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
